@@ -89,27 +89,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../"><img src="../assets/growtech-logo.png" alt=""><span>Grow Technologies (GrowTech)</span></a>
-  <span class="status">Rev A.7 · bid GT-KOPIA-001</span>
+  <span class="status">Design Rev C · 12 Dec 2026</span>
 </div></header>
 
 <main class="wrap">
   <div class="hero">
     <div class="eyebrow">Client project · KOPIA Ghana Center, Accra</div>
     <h1>KOPIA smart greenhouse renovation</h1>
-    <p class="lede">The design review package for renovating KOPIA's existing greenhouse and nursery: hydroponic tomato, lettuce and strawberry, a tilapia aquaponics section, clean water from a reverse-osmosis plant, and automatic nutrient, pH and climate control on one dashboard, including a motorised roll-up cover that opens on heat and closes on rain, wind and at night.</p>
+    <p class="lede">The design package for renovating KOPIA's existing greenhouse and nursery: hydroponic tomato, lettuce and strawberry, a tilapia aquaponics section, clean water from a reverse-osmosis plant, and automatic nutrient, pH and climate control on one dashboard, including a motorised roll-up cover that opens on heat and closes on rain, wind and at night.</p>
     <div class="facts">
       <div class="fact"><b>24.1 × 11.3 m</b><span>main greenhouse + nursery house</span></div>
       <div class="fact"><b id="f-tom">258</b><span>tomato plants on drip</span></div>
       <div class="fact"><b id="f-let">540</b><span>lettuce in vertical NFT</span></div>
-      <div class="fact"><b id="f-stb">120</b><span>strawberries in a cool chamber</span></div>
-      <div class="fact"><b id="f-raft">~324</b><span>aquaponic raft plants</span></div>
-      <div class="fact"><b>155</b><span>components in 13 categories</span></div>
+      <div class="fact"><b id="f-stb">120</b><span>strawberries with chilled roots</span></div>
+      <div class="fact"><b id="f-raft">~270</b><span>aquaponic raft plants</span></div>
+      <div class="fact"><b>157</b><span>components in 13 categories</span></div>
     </div>
 
     <a class="feature" href="3d-model.html">
       <img src="img/model.jpg" alt="3D model of the renovated KOPIA greenhouse and nursery with all zones and equipment">
       <div class="cta">
-        <div><h2>Explore the 3D model</h2><p>A realistic view with sunlight, shadows and real-looking equipment: tanks, pumps, control panels, fans, AC, RO unit and sensors. Turn each category on or off, fly to any zone, look through the structure, and click any part to see its tag and specification.</p></div>
+        <div><h2>Explore the 3D model</h2><p>A realistic view with sunlight, shadows and real-looking equipment: tanks, pumps, control panels, fans, chiller, RO unit and sensors. Turn each category on or off, fly to any zone, look through the structure, and click any part to see its tag and specification.</p></div>
         <span class="btn">Open 3D model →</span>
       </div>
     </a>
@@ -137,14 +137,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   <section>
     <h2 class="sec">Design package</h2>
-    <p class="sec-sub">Everything below is generated from one design file, so the model, drawings and register always match. Tags such as <span class="mono">TNK-02</span> are the same everywhere.</p>
+    <p class="sec-sub">The drawings, register and 3D model are generated from one design file, so they always match. Tags such as <span class="mono">TNK-02</span> are the same everywhere.</p>
     <div class="cards">
       <article class="card">
         <img src="img/drawings.jpg" alt="Sheet D-02 – main greenhouse floor plan">
         <div class="body">
           <h3>2D drawings (8 sheets, A3)</h3>
           <p>Site plan, main-house floor plan, five sections, nursery plan, water &amp; nutrient flow schematic, control &amp; automation diagram, notes and assumptions.</p>
-          <div class="links"><a class="primary" href="KOPIA-drawings-RevA.pdf">PDF</a><a href="drawings.html">View in browser</a></div>
+          <div class="links"><a class="primary" href="KOPIA-drawings-RevC.pdf">PDF</a><a href="drawings.html">View in browser</a></div>
         </div>
       </article>
       <article class="card">
@@ -152,7 +152,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="body">
           <h3>Component register</h3>
           <p>Every part with its tag, specification, quantity, zone and status (new, existing, relocated, reused, optional), grouped into 13 categories with tick boxes.</p>
-          <div class="links"><a class="primary" href="KOPIA-component-register-RevA.pdf">PDF</a><a href="register.html">View in browser</a><a href="KOPIA-component-register-RevA.csv">Spreadsheet (CSV)</a></div>
+          <div class="links"><a class="primary" href="KOPIA-component-register-RevC.pdf">PDF</a><a href="register.html">View in browser</a><a href="KOPIA-component-register-RevC.csv">Spreadsheet (CSV)</a></div>
         </div>
       </article>
       <article class="card">
@@ -167,26 +167,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </section>
 
   <section>
+    <h2 class="sec">See how it works</h2>
+    <p class="sec-sub">Two interactive pages. Switch pumps, valves and breakers on or off and watch what happens.</p>
+    <div class="cards">
+      <article class="card">
+        <img src="img/water.jpg" alt="Water system simulation showing the fish tank, filters, sump and raft beds">
+        <div class="body">
+          <h3>Water system simulation</h3>
+          <p>Follow the water from the salty supply to every crop and back, section by section, with tank levels, flows and a power-cut test.</p>
+          <div class="links"><a class="primary" href="water-system.html">Open the simulation</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="img/power.jpg" alt="Electrical system simulation showing the main board and its breakers">
+        <div class="body">
+          <h3>Electrical system simulation</h3>
+          <p>From the ECG meter to every pump and fan. Try a hot afternoon, a fault or a power cut, and see what the battery keeps running.</p>
+          <div class="links"><a class="primary" href="electrical-system.html">Open the simulation</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
     <h2 class="sec">What goes where</h2>
     <p class="sec-sub">From the entrance to the far end of the main greenhouse, plus the nursery house next to it.</p>
     <div class="zones">
       <div class="zone" style="--c:#8a8f99"><h4>Service &amp; tank corner</h4><p>RO plant and clean-water tank, tomato and lettuce nutrient tanks, control panel, 24 V battery backup. Evaporative cooling pads (optional) sit high in this gable, with all fans pulling air out at the far end.</p></div>
-      <div class="zone" style="--c:#c8553d"><h4>Tomato</h4><p>Drip-fed Dutch buckets on a 15 cm raised base, trained up to a 2.4 m high wire.</p></div>
+      <div class="zone" style="--c:#c8553d"><h4>Tomato</h4><p>Drip-fed Dutch buckets on a 15 cm raised base, trained up to a 2.4 m high wire, with a 60 cm walkway between the rows.</p></div>
       <div class="zone" style="--c:#5a9e3a"><h4>Lettuce</h4><p>Vertical NFT A-frames with 5 channel levels per side.</p></div>
-      <div class="zone" style="--c:#d1495b"><h4>Strawberry cool chamber</h4><p>A clear chamber with its own AC and chilled root water, for cool nights and real flowering.</p></div>
+      <div class="zone" style="--c:#d1495b"><h4>Strawberry bay</h4><p>An insect-net bay with a reflective shade net over the top. A chiller keeps the root water at 18–20 °C.</p></div>
       <div class="zone" style="--c:#e0a526"><h4>Teaching benches</h4><p>Wick and Kratky demonstration systems for students, right next to the new entrance.</p></div>
       <div class="zone" style="--c:#3a8f6e"><h4>New KOPIA entrance</h4><p>A new porch and door in the long side wall, opposite the nursery, with a bridge over the outside drain. A cross aisle leads to the central aisle. The old gable entrance stays, so there are two entrances.</p></div>
-      <div class="zone" style="--c:#2f7fb5"><h4>Aquaponics</h4><p>2,000 L tilapia tank, filters, gravel bed and three deep-water raft beds. Fish water also feeds the tomatoes.</p></div>
-      <div class="zone" style="--c:#7b6cb0"><h4>Nursery house</h4><p>Five 5 m seedling benches with misting and LED day-length lights.</p></div>
+      <div class="zone" style="--c:#2f7fb5"><h4>Aquaponics</h4><p>2,000 L tilapia tank, filters, gravel bed and three deep-water raft beds raised 70 cm off the floor, with 60 cm walkways. Fish water also feeds the tomatoes.</p></div>
+      <div class="zone" style="--c:#7b6cb0"><h4>Nursery house</h4><p>Five 5 m seedling benches. Each has its own automatic overhead sprinkler section, and LED lights extend the day.</p></div>
     </div>
   </section>
 
   <section>
     <div class="note">
-      <h3>Status: Rev A, for review</h3>
+      <h3>Status: design Rev C, 12 December 2026</h3>
       <ul>
-        <li>For discussion only: not for construction, and not a quotation.</li>
-        <li>Some dimensions are assumed and will be measured on site (wall and ridge height, nursery width, the new entrance position, fan sizes).</li>
+        <li>Rev C is the working design for the site. It replaces the earlier drawings on this page.</li>
+        <li>Some dimensions are assumed and will be measured on site before that work starts (wall and ridge height, nursery width, the new entrance position, fan sizes).</li>
         <li>A water-quality test will confirm the size of the reverse-osmosis plant.</li>
         <li>All pipe runs across the floor are in covered concrete trenches; only drip lines at the plants and overhead misting are exposed. Electrics stay overhead.</li>
       </ul>
