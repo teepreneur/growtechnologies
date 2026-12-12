@@ -7,9 +7,9 @@ Live site: https://growtech.starterstech.com/ (also https://teepreneur.github.io
 ## Where we are
 - **v1** (2023) – single layer hydroponics. Built.
 - **v2** (2024) – our own stackable design: each layer works alone or stacked, and a pump lifts nutrient water from the bottom tank to the top so it runs down through every layer. Growing now; visits welcome.
-- **v3** – solar power, sensors and a live dashboard. This is what the family-and-friends raise builds (Stage 1, GH₵ 60,000).
-- **v4** – AI: crop recommendations, camera checks and automatic control. Future plan, not funded by this raise.
-- **v5** – robotics: seeding, transplanting and harvesting. Future plan, not funded by this raise.
+- **v3** – solar power, sensors and a live dashboard. Building now.
+- **v4** – AI: crop recommendations, camera checks and automatic control. Future plan.
+- **v5** – robotics: seeding, transplanting and harvesting. Future plan.
 
 ## The page
 A single page built around a live 3D simulation of the farm (three.js). As visitors scroll, each chapter moves the camera, the clock or the farm size; a version switcher shows v2 to v5; the last chapter hands over full control. If a browser cannot show 3D, the clock and energy readings still run.

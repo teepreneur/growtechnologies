@@ -1,5 +1,5 @@
 /* GrowTech farm engine: three.js scene + day/night energy simulation for one scaffold module.
-   Shared by the website and the funding 3D page. Needs three@0.128.0 and its OrbitControls loaded first.
+   Needs three@0.128.0 and its OrbitControls loaded first.
    Energy figures are planning assumptions from docs/plan.md. */
 (function(){
 "use strict";
@@ -94,10 +94,10 @@ const PARTS = {
   loop:{name:"Water loop", role:"v2 · Feeds every layer", does:"A pump in the bottom tank lifts nutrient water to the top layer. It runs through each layer in turn, down to the next, and back to the tank, round and round.", spec:"Pump runs on mains power in v2"},
   tomato:{name:"Tomato stall", role:"v2 · Fruiting crop", does:"Tomatoes grown to full size, staked and fruiting on every layer.", spec:"Fully grown crop, shown for illustration"},
   pepper:{name:"Pepper stall", role:"v2 · Fruiting crop", does:"Bell peppers and chillies grown to full size on every layer. We grew peppers on v2 in 2024.", spec:"Fully grown crop, shown for illustration"},
-  cams:{name:"AI cameras", role:"v4 concept · Sees every plant", does:"A camera on each tier photographs the plants through the day. The AI spots disease, stress and pests early and predicts when each tier will be ready to harvest.", spec:"Future concept, not funded by this raise"},
-  screen:{name:"AI farm screen", role:"v4 concept · Predicts and advises", does:"A screen on the farm shows the AI's predictions: harvest dates, health alerts, what to plant next and the nutrient plan. Owners can also make changes from it.", spec:"Future concept, not funded by this raise"},
-  dosing:{name:"Automatic dosing", role:"v4 concept · Hands-free feeding", does:"Small pumps add nutrients and pH correction to the tank by themselves, guided by the sensors and the AI. Pump and lights are also controlled automatically.", spec:"Future concept, not funded by this raise"},
-  robot:{name:"Robot gantry", role:"v5 concept · Seedling to harvest", does:"A robot arm on rails moves up and along the farm. It plants seedlings, moves them as they grow and harvests the crop into a crate.", spec:"Future concept, not funded by this raise"}
+  cams:{name:"AI cameras", role:"v4 concept · Sees every plant", does:"A camera on each tier photographs the plants through the day. The AI spots disease, stress and pests early and predicts when each tier will be ready to harvest.", spec:"Future concept"},
+  screen:{name:"AI farm screen", role:"v4 concept · Predicts and advises", does:"A screen on the farm shows the AI's predictions: harvest dates, health alerts, what to plant next and the nutrient plan. Owners can also make changes from it.", spec:"Future concept"},
+  dosing:{name:"Automatic dosing", role:"v4 concept · Hands-free feeding", does:"Small pumps add nutrients and pH correction to the tank by themselves, guided by the sensors and the AI. Pump and lights are also controlled automatically.", spec:"Future concept"},
+  robot:{name:"Robot gantry", role:"v5 concept · Seedling to harvest", does:"A robot arm on rails moves up and along the farm. It plants seedlings, moves them as they grow and harvests the crop into a crate.", spec:"Future concept"}
 };
 const VERSIONS = {
   v2:{name:"v2 · Stacked, no solar", short:"Stacked"},
@@ -588,7 +588,7 @@ function mount(opts){
       case 'sensors': return `Now: water ${(20.5+3*Math.max(0,Math.sin(Math.PI*((S.T%24)-8)/12))).toFixed(1)} °C · EC 1.8 · pH 6.0 (example readings)`;
       case 'layers': case 'loop': return 'Now: pump running, water flowing down through all 4 layers';
       case 'tomato': case 'pepper': return 'Fully grown and fruiting (illustration)';
-      case 'cams': case 'screen': case 'dosing': case 'robot': return 'Future concept: not funded by this raise';
+      case 'cams': case 'screen': case 'dosing': case 'robot': return 'Future concept';
       case 'rack': return `Showing ${api.mode.cols*api.mode.levels} module${api.mode.cols*api.mode.levels>1?'s':''}`;
       default: return `Module load now: ${Math.round(Lt.load)} W`;
     }

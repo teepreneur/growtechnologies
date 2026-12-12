@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fundraising · GrowTech</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../assets/growtech-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  /* daylight page */
+  --paper:#F1F4EE; --surface:#FFFFFF; --ink:#0E2318; --muted:#4D6155; --line:#D3DDD5;
+  --leaf:#1E7A4B; --leaf-soft:#DBEBDF; --sun:#F2A900; --sun-ink:#7F5600; --sun-soft:#FBEFCF;
+  --water:#2A6CAE; --warn:#B0451E; --warn-soft:#F6E0D6;
+  /* the night field: identical in both themes */
+  --night:#08140F; --night-2:#0F2119; --night-line:#20372B; --night-ink:#E6EFE8; --night-muted:#98AFA2; --night-sun:#F7B731; --night-leaf:#79D19B; --night-water:#8DBDF0; --night-warn:#FF9A70;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --header-h:64px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0B1711; --surface:#11211A; --ink:#E3EDE6; --muted:#9CB1A5; --line:#233A2E;
+  --leaf:#71CC95; --leaf-soft:#173126; --sun:#F2A900; --sun-ink:#F6BE45; --sun-soft:#2E2610;
+  --water:#86B6EA; --warn:#FF9A70; --warn-soft:#3A2017; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0B1711; --surface:#11211A; --ink:#E3EDE6; --muted:#9CB1A5; --line:#233A2E;
+  --leaf:#71CC95; --leaf-soft:#173126; --sun:#F2A900; --sun-ink:#F6BE45; --sun-soft:#2E2610;
+  --water:#86B6EA; --warn:#FF9A70; --warn-soft:#3A2017; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--night)}
+h1,h2,h3{font-family:var(--display);line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.025em;font-weight:800}
+p{margin:0}
+a{color:inherit}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:currentColor}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--body);border-radius:10px;padding:13px 18px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.solid{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.solid:hover{transform:translateY(-1px)}
+.btn .arr{font-family:var(--mono);font-weight:400}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* ===== night field: header + story ===== */
+.night{background:var(--night);color:var(--night-ink)}
+.night .eyebrow{color:var(--night-sun)}
+.night .btn{border-color:var(--night-line);color:var(--night-ink)}
+.night .btn:hover{border-color:var(--night-ink)}
+.night .btn.solid,.btn.sun{background:var(--night-sun);border-color:var(--night-sun);color:#1A1405}
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;border-bottom:1px solid var(--night-line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--header-h);max-width:none}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{height:26px;width:auto;display:block;filter:invert(1) hue-rotate(180deg) brightness(1.35)}
+.logo .v{font:500 11px var(--mono);letter-spacing:.12em;color:var(--night-sun);border:1px solid var(--night-line);border-radius:6px;padding:3px 7px}
+nav.main{display:flex;gap:26px;align-items:center;font-size:15px}
+nav.main a{text-decoration:none;color:var(--night-muted)}
+nav.main a:hover{color:var(--night-ink)}
+nav.main .btn{padding:10px 16px}
+@media (max-width:900px){nav.main a.nl{display:none}}
+@media (max-width:480px){.logo .v{display:none}}
+nav.main .btn{white-space:nowrap}
+
+/* ===== daylight page ===== */
+section.band{padding-block:112px}
+@media (max-width:700px){section.band{padding-block:72px}}
+section.band h2{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 64px;align-items:end;margin-bottom:56px}
+.head .intro{display:flex;flex-direction:column;gap:16px}
+.head p.side{color:var(--muted);font-size:1.08rem;max-width:46ch}
+@media (max-width:900px){.head{grid-template-columns:minmax(0,1fr);margin-bottom:40px}}
+
+/* the raise */
+.raise{background:var(--surface);border-block:1px solid var(--line)}
+.stages{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
+@media (max-width:900px){.stages{grid-template-columns:minmax(0,1fr)}}
+.stagecard{border:1.5px solid var(--line);border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:18px;min-width:0;background:var(--paper)}
+.stagecard.first{border-color:var(--ink);background:var(--surface);box-shadow:0 24px 48px -32px color-mix(in srgb,var(--ink) 45%,transparent)}
+.stagecard .lab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stagecard.first .lab .st{color:var(--leaf)}
+.stagecard h3{font-size:clamp(1.7rem,2.6vw,2.3rem)}
+.stagecard p{color:var(--muted)}
+.amount{display:flex;flex-direction:column;gap:4px;padding-block:18px;border-block:1px solid var(--line)}
+.amount .k{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.amount .v{font:500 clamp(1.6rem,3vw,2.3rem)/1.1 var(--mono);letter-spacing:-.03em;color:var(--ink)}
+.amount .v.pending{color:var(--muted);font-size:clamp(1.15rem,2vw,1.45rem);letter-spacing:-.01em}
+.funds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.funds li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;font-size:15px}
+.funds b{font:500 14px var(--mono);font-variant-numeric:tabular-nums}
+.funds i{grid-column:1 / -1;display:block;height:4px;border-radius:2px;background:var(--leaf);opacity:.85}
+.funds li:last-child i{background:var(--sun)}
+.covers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+@media (max-width:560px){.covers{grid-template-columns:minmax(0,1fr)}}
+.covers li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;font-size:15px;color:var(--ink)}
+.covers li::before{content:"";width:8px;height:8px;margin-top:8px;background:var(--leaf);border-radius:2px}
+.stagecard.second .covers li::before{background:transparent;border:1.5px solid var(--muted)}
+.terms{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+@media (max-width:900px){.terms{grid-template-columns:minmax(0,1fr)}}
+.terms div{background:var(--paper);padding:20px 22px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.terms b{font-family:var(--display);font-size:1.12rem;letter-spacing:-.01em}
+.terms span{color:var(--muted);font-size:15px}
+
+/* pilot */
+.pilot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+@media (max-width:900px){.pilot{grid-template-columns:minmax(0,1fr);gap:36px}}
+.pilot .intro{display:flex;flex-direction:column;gap:16px}
+.pilot .lede{color:var(--muted);font-size:1.08rem;max-width:44ch}
+.pilot .when{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:8px}
+.pilot .when span{font:400 13px var(--mono);padding:10px 16px 10px 0;margin-right:16px;border-right:1px solid var(--line)}
+.pilot .when span:last-child{border-right:0}
+.board{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.board li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.board .glyph{width:64px;height:56px;display:block}
+.board .who{display:flex;flex-direction:column;gap:4px;min-width:0}
+.board .who img{height:32px;width:auto;max-width:100%;align-self:flex-start;background:#fff;border-radius:6px;padding:3px 7px}
+.board .who b{font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.board .who span{color:var(--muted);font-size:14.5px}
+.board .tag{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;text-align:right}
+.board .tag b{display:block;color:var(--sun-ink);font-weight:500}
+@media (max-width:560px){.board li{grid-template-columns:48px minmax(0,1fr);padding:16px}.board .glyph{width:48px;height:42px}.board .tag{grid-column:2;text-align:left}}
+.fine{font-size:13.5px;color:var(--muted);margin-top:16px}
+
+/* contact */
+.call{background:var(--sun);color:#16140A}
+.call .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
+@media (max-width:900px){.call .grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+.call .eyebrow{color:#5C4300}
+.call h2{color:#16140A}
+.call p{color:#3E3412;font-size:1.08rem;max-width:42ch}
+.call .phone{font:500 clamp(2rem,5vw,3.6rem)/1 var(--mono);letter-spacing:-.04em;user-select:all;overflow-wrap:anywhere}
+.call .meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font:400 14px var(--mono);color:#3E3412}
+.call .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.call .btn{border-color:#16140A;color:#16140A}
+.call .btn.solid{background:#16140A;color:#F2A900}
+.copied{font:500 14px var(--mono)}
+
+/* footer */
+footer.site{background:var(--night);color:var(--night-muted);font-size:14.5px;padding-block:64px 32px}
+footer.site .cols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px}
+@media (max-width:860px){footer.site .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:480px){footer.site .cols{grid-template-columns:minmax(0,1fr)}}
+footer.site .brand img{height:26px;width:auto;filter:invert(1) hue-rotate(180deg) brightness(1.35)}
+footer.site .brand p{margin-top:16px;max-width:34ch}
+footer.site h3{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--night-sun);margin-bottom:14px}
+footer.site ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+footer.site a{color:var(--night-ink);text-decoration:none}
+footer.site a:hover{text-decoration:underline}
+footer.site .base{margin-top:56px;padding-top:20px;border-top:1px solid var(--night-line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font:400 12px var(--mono)}
+section.band h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+</style>
+</head>
+<body>
+<header class="site night gut"><div class="wrap">
+  <a class="logo" href="../" aria-label="GrowTech home"><img src="../assets/growtech-logo.png" alt="GrowTech"><span class="v">FUNDRAISING</span></a>
+  <nav class="main" aria-label="Main">
+    <a class="nl" href="#raise">The raise</a>
+    <a class="nl" href="#partners">Pilot</a>
+    <a class="nl" href="../">See the farm in 3D</a>
+    <a class="btn solid" href="#contact">Talk to us</a>
+  </nav>
+</div></header>
+<main>
+<section class="band raise gut" id="raise"><div class="wrap">
+  <div class="head">
+    <div class="intro"><span class="eyebrow">The raise · family &amp; friends round</span><h1>We are raising in two steps</h1></div>
+    <p class="side">First we prove one complete v3 module works on solar alone. Only then do we raise for the three pilot modules. Each step has its own budget and its own milestone.</p>
+  </div>
+  <div class="stages">
+    <article class="stagecard first">
+      <div class="lab"><span>Stage 1</span><span class="st">● Raising now</span></div>
+      <h3>Build the v3 working prototype</h3>
+      <p>One complete standalone module, built, wired and grown on, then tested on solar alone for a full week and through a growing cycle.</p>
+      <div class="amount"><span class="k">Amount</span><span class="v" id="amt1">GH₵ 60,000</span><span class="k" style="text-transform:none;letter-spacing:0;font-family:var(--body);font-size:14px">Build Dec 2026 – Jan 2027 · off-grid test and grow trial Feb 2027</span></div>
+      <ul class="funds" aria-label="Use of funds, Stage 1">
+        <li><span>v3 parts, sensors, dashboard, rework</span><b>28,350</b><i style="width:47.2%"></i></li>
+        <li><span>Team part-time pay, 3 months</span><b>10,500</b><i style="width:17.5%"></i></li>
+        <li><span>Hired technicians and design</span><b>6,900</b><i style="width:11.5%"></i></li>
+        <li><span>Tools, transport, testing, grow trial</span><b>3,450</b><i style="width:5.8%"></i></li>
+        <li><span>Legal, accounting, v3 report</span><b>2,500</b><i style="width:4.2%"></i></li>
+        <li><span>Contingency</span><b>8,300</b><i style="width:13.8%"></i></li>
+      </ul>
+    </article>
+    <article class="stagecard second">
+      <div class="lab"><span>Stage 2</span><span>After v3 works</span></div>
+      <h3>Three MVPs and a partner pilot</h3>
+      <p>Three modules built from the proven design, one each with Holland Greentech, Green Space and Starters Technology, run for six months with our team supervising.</p>
+      <div class="amount"><span class="k">Amount</span><span class="v" id="amt2">≈ GH₵ 129,500</span><span class="k" style="text-transform:none;letter-spacing:0;font-family:var(--body);font-size:14px">Estimate · build Apr–May 2027 · pilot Jun–Nov 2027</span></div>
+      <ul class="covers">
+        <li>Three modules, installed</li>
+        <li>Pilot visits and upkeep</li>
+        <li>Harvest and energy data</li>
+        <li>Pricing for first sales</li>
+      </ul>
+    </article>
+  </div>
+  <div class="terms">
+    <div><b>What investors get</b><span>A SAFE (simple agreement for future equity). It is not a loan: your money turns into GrowTech shares at our next priced share round. The SAFE is signed before any money changes hands.</span></div>
+    <div><b>How we report</b><span>Build photos, test logs and energy readings shared with every investor as each milestone is reached.</span></div>
+    <div><b>The risk</b><span>This is an early-stage venture and it could fail. Please only invest an amount you could afford to lose.</span></div>
+  </div>
+  <p class="fine">This raise builds v3. v4 (AI) and v5 (robotics) are future concepts that this raise does not fund.</p>
+</div></section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="module" viewBox="0 0 64 56">
+    <path style="fill:#2C4F8F" d="M8 14 L34 4 L58 12 L32 22 Z"/>
+    <path style="stroke:var(--muted);fill:none;stroke-width:1.6" d="M12 18 V46 M32 25 V54 M54 16 V44 M12 46 L32 54 L54 44 M12 18 L32 25 L54 16"/>
+    <path style="fill:var(--leaf)" d="M14 26 L31 32 L31 35 L14 29 Z M14 34 L31 40 L31 43 L14 37 Z M33 32 L52 25 L52 28 L33 35 Z M33 40 L52 33 L52 36 L33 43 Z"/>
+    <rect style="fill:var(--sun)" x="55" y="30" width="7" height="14" rx="1"/>
+  </symbol>
+</svg>
+
+<section class="band gut" id="partners"><div class="wrap pilot">
+  <div class="intro">
+    <span class="eyebrow">Stage 2 · The pilot</span>
+    <h2>Three pilot farms, three partners</h2>
+    <p class="lede">Once v3 is proven, each partner hosts one solar module and grows on it while our team supervises. Their harvests and our energy readings decide what we build and sell next.</p>
+    <div class="when"><span>1 module each</span><span>6 months</span><span>Jun–Nov 2027</span></div>
+  </div>
+  <div>
+    <ul class="board">
+      <li><svg class="glyph" aria-hidden="true"><use href="#module"/></svg><div class="who"><img src="../assets/holland-greentech.png" alt="Holland Greentech"><span>Pilot partner</span></div><span class="tag">Module<b>01</b></span></li>
+      <li><svg class="glyph" aria-hidden="true"><use href="#module"/></svg><div class="who"><b>Green Space</b><span>Pilot partner</span></div><span class="tag">Module<b>02</b></span></li>
+      <li><svg class="glyph" aria-hidden="true"><use href="#module"/></svg><div class="who"><b>Starters Technology</b><span>Founding partner of GrowTech</span></div><span class="tag">Module<b>03</b></span></li>
+    </ul>
+    <p class="fine">Pilot agreements are being prepared and are not yet signed.</p>
+  </div>
+</div></section>
+
+<section class="band call gut" id="contact"><div class="wrap grid">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <span class="eyebrow">Let's grow together</span>
+    <h2>Talk to us about investing</h2>
+    <p>Call to ask about the raise, or to arrange a visit to see v2 in operation.</p>
+  </div>
+  <div>
+    <div class="phone">(+233) 544198026</div>
+    <div class="meta"><span>Mon–Sat · 7 AM – 5 PM</span><span>Accra, Ghana</span></div>
+  </div>
+</div></section>
+</main>
+<footer class="site gut"><div class="wrap">
+  <div class="base" style="margin-top:0;border-top:0;padding-top:0"><span>© 2026 Grow Technologies</span><span><a href="../">Back to the GrowTech site</a></span></div>
+</div></footer>
+</body>
+</html>

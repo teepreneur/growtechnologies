@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: two worlds. The live farm sits in a "night field" band that stays dark in both themes, like an instrument panel: sticky 3D stage on the right, story chapters on the left. Below it a daylight page, the investor story: how we got here (v1 → v3), what the raise builds, who it's for, the service, the pilot, the team. Type: a characterful grotesque for display, a quiet sans for reading, and a mono for every measured number (W, Wh, %, GH₵, dates). */
+/* Layout: two worlds. The live farm sits in a "night field" band that stays dark in both themes, like an instrument panel: sticky 3D stage on the right, story chapters on the left. Below it a daylight page: how we got here (v1 → v3), the projects, who it's for, the service, the team. Type: a characterful grotesque for display, a quiet sans for reading, and a mono for every measured number (W, Wh, %, dates). */
 :root{
   /* daylight page */
   --paper:#F1F4EE; --surface:#FFFFFF; --ink:#0E2318; --muted:#4D6155; --line:#D3DDD5;
@@ -223,36 +223,6 @@ section.band h2{font-size:clamp(2.2rem,4.4vw,3.6rem)}
 .pinfo .zcopy{min-height:6.4em;color:var(--night-ink);border-top:1px solid var(--night-line);padding-top:16px}
 .pinfo .soon{font-size:14px;margin-top:auto}
 @media (max-width:900px){.project{grid-template-columns:minmax(0,1fr)}.pstage{min-height:0;height:52vh}.pinfo{padding:24px 18px}}
-/* the raise */
-.raise{background:var(--surface);border-block:1px solid var(--line)}
-.stages{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
-@media (max-width:900px){.stages{grid-template-columns:minmax(0,1fr)}}
-.stagecard{border:1.5px solid var(--line);border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:18px;min-width:0;background:var(--paper)}
-.stagecard.first{border-color:var(--ink);background:var(--surface);box-shadow:0 24px 48px -32px color-mix(in srgb,var(--ink) 45%,transparent)}
-.stagecard .lab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.stagecard.first .lab .st{color:var(--leaf)}
-.stagecard h3{font-size:clamp(1.7rem,2.6vw,2.3rem)}
-.stagecard p{color:var(--muted)}
-.amount{display:flex;flex-direction:column;gap:4px;padding-block:18px;border-block:1px solid var(--line)}
-.amount .k{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.amount .v{font:500 clamp(1.6rem,3vw,2.3rem)/1.1 var(--mono);letter-spacing:-.03em;color:var(--ink)}
-.amount .v.pending{color:var(--muted);font-size:clamp(1.15rem,2vw,1.45rem);letter-spacing:-.01em}
-.funds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.funds li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;font-size:15px}
-.funds b{font:500 14px var(--mono);font-variant-numeric:tabular-nums}
-.funds i{grid-column:1 / -1;display:block;height:4px;border-radius:2px;background:var(--leaf);opacity:.85}
-.funds li:last-child i{background:var(--sun)}
-.covers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
-@media (max-width:560px){.covers{grid-template-columns:minmax(0,1fr)}}
-.covers li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;font-size:15px;color:var(--ink)}
-.covers li::before{content:"";width:8px;height:8px;margin-top:8px;background:var(--leaf);border-radius:2px}
-.stagecard.second .covers li::before{background:transparent;border:1.5px solid var(--muted)}
-.terms{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-@media (max-width:900px){.terms{grid-template-columns:minmax(0,1fr)}}
-.terms div{background:var(--paper);padding:20px 22px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.terms b{font-family:var(--display);font-size:1.12rem;letter-spacing:-.01em}
-.terms span{color:var(--muted);font-size:15px}
-
 /* who it's for */
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 @media (max-width:860px){.tiers{grid-template-columns:minmax(0,1fr)}}
@@ -287,24 +257,6 @@ section.band h2{font-size:clamp(2.2rem,4.4vw,3.6rem)}
 @media (max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
 .diy{margin-top:44px;font-size:15px;color:color-mix(in srgb,var(--paper) 62%,transparent)}
 
-/* pilot */
-.pilot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
-@media (max-width:900px){.pilot{grid-template-columns:minmax(0,1fr);gap:36px}}
-.pilot .intro{display:flex;flex-direction:column;gap:16px}
-.pilot .lede{color:var(--muted);font-size:1.08rem;max-width:44ch}
-.pilot .when{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:8px}
-.pilot .when span{font:400 13px var(--mono);padding:10px 16px 10px 0;margin-right:16px;border-right:1px solid var(--line)}
-.pilot .when span:last-child{border-right:0}
-.board{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.board li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
-.board .glyph{width:64px;height:56px;display:block}
-.board .who{display:flex;flex-direction:column;gap:4px;min-width:0}
-.board .who img{height:32px;width:auto;max-width:100%;align-self:flex-start;background:#fff;border-radius:6px;padding:3px 7px}
-.board .who b{font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
-.board .who span{color:var(--muted);font-size:14.5px}
-.board .tag{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;text-align:right}
-.board .tag b{display:block;color:var(--sun-ink);font-weight:500}
-@media (max-width:560px){.board li{grid-template-columns:48px minmax(0,1fr);padding:16px}.board .glyph{width:48px;height:42px}.board .tag{grid-column:2;text-align:left}}
 .fine{font-size:13.5px;color:var(--muted);margin-top:16px}
 
 /* team + render */
@@ -357,8 +309,8 @@ footer.site .base{margin-top:56px;padding-top:20px;border-top:1px solid var(--ni
     <a class="nl" href="#how">How it works</a>
     <a class="nl" href="#journey">Roadmap</a>
     <a class="nl" href="#projects">Projects</a>
-    <a class="nl" href="#raise">The raise</a>
-    <a class="nl" href="#partners">Pilot</a>
+    <a class="nl" href="#clients">Farm sizes</a>
+    <a class="nl" href="#services">What we do</a>
     <a class="btn solid" href="#contact">Talk to us</a>
   </nav>
 </div></header>
@@ -389,8 +341,8 @@ footer.site .base{margin-top:56px;padding-top:20px;border-top:1px solid var(--ni
       <span class="eyebrow">GrowTech · Accra, Ghana</span>
       <h1>Vertical farms that <em>run themselves</em></h1>
       <p class="lede">Our goal is a hydroponic farm that looks after itself: it makes its own power, watches its water, decides what each crop needs, and seeds and harvests with a robot. We are building it one version at a time. Beside this text, v3 runs a simulated day.</p>
-      <div class="row"><a class="btn solid" href="#ch-panel">See how it works <span class="arr">↓</span></a><a class="btn" href="#raise">The raise</a></div>
-      <div class="proof"><span><b>v2</b> growing now</span><span><b>v3</b> solar, sensors, dashboard: this raise</span><span><b>v4 · v5</b> AI and robotics, the goal</span></div>
+      <div class="row"><a class="btn solid" href="#ch-panel">See how it works <span class="arr">↓</span></a><a class="btn" href="#projects">See our projects</a></div>
+      <div class="proof"><span><b>v2</b> growing now</span><span><b>v3</b> solar, sensors, dashboard: next</span><span><b>v4 · v5</b> AI and robotics, the goal</span></div>
     </article>
 
     <article class="ch" data-view="panelnoon" id="ch-panel">
@@ -446,13 +398,13 @@ footer.site .base{margin-top:56px;padding-top:20px;border-top:1px solid var(--ni
     <article class="ch" data-view="v2" id="ch-versions">
       <span class="step">07 <b>Roadmap</b></span>
       <h2>See every version, from v2 to v5</h2>
-      <p class="lede">Switch versions and the farm beside this text changes. v2 and v3 are real designs. v4 and v5 are future concepts that this raise does not fund.</p>
+      <p class="lede">Switch versions and the farm beside this text changes. v2 and v3 are real designs. v4 and v5 are future concepts.</p>
       <div class="seg verseg" role="group" aria-label="Version" id="verSeg">
         <button data-ver="v2">v2 Stacked</button><button data-ver="v3">v3 Solar</button><button data-ver="v4">v4 AI</button><button data-ver="v5">v5 Robotics</button>
       </div>
       <div class="vercopy" id="verCopy" aria-live="polite">
         <div data-ver="v2"><b>v2 · Stacked, no solar</b><p>Our own stackable design. Each layer works on its own, so a stall can grow to four layers or come down to one. A pump in the bottom tank lifts nutrient water to the top layer, and it runs down through every layer and back to the tank. Here: one stall of tomatoes, one of peppers, fully grown.</p></div>
-        <div data-ver="v3" hidden><b>v3 · Solar, sensors, dashboard</b><p>The version this raise builds. The panel on top powers everything through a 24 V battery cabinet. Sensors watch the water and a live dashboard opens on any phone.</p></div>
+        <div data-ver="v3" hidden><b>v3 · Solar, sensors, dashboard</b><p>The version we are building now. The panel on top powers everything through a 24 V battery cabinet. Sensors watch the water and a live dashboard opens on any phone.</p></div>
         <div data-ver="v4" hidden><b>v4 · AI <span class="concept">Future concept</span></b><p>Cameras on every tier and an AI that predicts harvest dates, spots disease early and says what to plant next. A screen on the farm shows it all, and pump, lights and nutrients run by themselves.</p></div>
         <div data-ver="v5" hidden><b>v5 · Robotics <span class="concept">Future concept</span></b><p>A robot arm on rails does the hands-on work: planting seedlings, moving them as they grow, and harvesting into a crate. From seedling to harvest with little human effort.</p></div>
       </div>
@@ -485,22 +437,22 @@ footer.site .base{margin-top:56px;padding-top:20px;border-top:1px solid var(--ni
 <section class="band gut" id="journey"><div class="wrap">
   <div class="head">
     <div class="intro"><span class="eyebrow">Product roadmap</span><h2>Five steps to a farm that runs itself</h2></div>
-    <p class="side">Each version takes over more of the work from the grower, and each one can be sold in its own right. v1 and v2 are built, and v3 is what this raise builds. v4 and v5 are where we are heading; this raise does not fund them.</p>
+    <p class="side">Each version takes over more of the work from the grower, and each one can be sold in its own right. v1 and v2 are built, and we are building v3 now. v4 and v5 are where we are heading.</p>
   </div>
   <ol class="versions">
     <li><span class="yr">2023 · built</span><span class="vn">v1</span><h3>Single layer</h3><p>Hydroponics on one level; it could not stack. A lot went wrong with the first lettuce crop, and we fixed what we could.</p><span class="stat">~70% of the lettuce harvested</span></li>
     <li><span class="yr">2024 · built</span><span class="vn">v2</span><h3>Stacked, no solar</h3><p>Our own stackable layers: each works on its own, and a pump sends nutrient water down through every layer. We grew bell peppers and habaneros.</p><span class="stat">Suits sites with good grid power</span></li>
-    <li class="now"><span class="flag">This raise</span><span class="yr">2025 – 2027</span><span class="vn">v3</span><h3>Solar, sensors, live dashboard</h3><p>A scaffold module with the solar panel as its roof and a 24 V battery cabinet. Sensors watch the water, temperature and nutrients, and a live dashboard opens on any phone, with SMS alerts.</p><span class="stat">Building now · Stage 1, GH₵ 60,000</span></li>
-    <li class="next"><span class="yr">Future</span><span class="vn">v4</span><h3>AI</h3><p>Crop recommendations, camera checks of plant health, and automatic control of water, light and nutrients.</p><span class="stat">Plan only · not funded by this raise</span></li>
-    <li class="next"><span class="yr">Future</span><span class="vn">v5</span><h3>Robotics</h3><p>Seeding, transplanting and harvesting.</p><span class="stat">Plan only · not funded by this raise</span></li>
+    <li class="now"><span class="flag">Building now</span><span class="yr">2025 – 2027</span><span class="vn">v3</span><h3>Solar, sensors, live dashboard</h3><p>A scaffold module with the solar panel as its roof and a 24 V battery cabinet. Sensors watch the water, temperature and nutrients, and a live dashboard opens on any phone, with SMS alerts.</p><span class="stat">In progress</span></li>
+    <li class="next"><span class="yr">Future</span><span class="vn">v4</span><h3>AI</h3><p>Crop recommendations, camera checks of plant health, and automatic control of water, light and nutrients.</p><span class="stat">Plan only</span></li>
+    <li class="next"><span class="yr">Future</span><span class="vn">v5</span><h3>Robotics</h3><p>Seeding, transplanting and harvesting.</p><span class="stat">Plan only</span></li>
   </ol>
   <div class="gallery" aria-label="What each version looks like">
     <figure><img src="assets/roadmap-v2.jpg" alt="v2: two stacked stalls with four layers each, one of fully grown tomatoes and one of peppers, with a water tank at the bottom" loading="lazy" width="760" height="520"><figcaption><span><b>v2</b> Stacked, no solar</span><span class="st built">Built</span></figcaption><button class="btn" data-open-ver="v2">Open in 3D <span class="arr">↑</span></button></figure>
-    <figure class="cur"><img src="assets/roadmap-v3.jpg" alt="v3: a four-tier module with a solar panel as its roof and a power cabinet on the end" loading="lazy" width="760" height="520"><figcaption><span><b>v3</b> Solar + sensors</span><span class="st now">This raise</span></figcaption><button class="btn" data-open-ver="v3">Open in 3D <span class="arr">↑</span></button></figure>
+    <figure class="cur"><img src="assets/roadmap-v3.jpg" alt="v3: a four-tier module with a solar panel as its roof and a power cabinet on the end" loading="lazy" width="760" height="520"><figcaption><span><b>v3</b> Solar + sensors</span><span class="st now">Building now</span></figcaption><button class="btn" data-open-ver="v3">Open in 3D <span class="arr">↑</span></button></figure>
     <figure><img src="assets/roadmap-v4.jpg" alt="v4 concept: the solar module with cameras on each tier, an AI screen on a stand and automatic nutrient dosing bottles" loading="lazy" width="760" height="520"><figcaption><span><b>v4</b> AI</span><span class="st">Concept</span></figcaption><button class="btn" data-open-ver="v4">Open in 3D <span class="arr">↑</span></button></figure>
     <figure><img src="assets/roadmap-v5.jpg" alt="v5 concept: the solar module with a robot gantry on rails, a seedling tray and a harvest crate" loading="lazy" width="760" height="520"><figcaption><span><b>v5</b> Robotics</span><span class="st">Concept</span></figcaption><button class="btn" data-open-ver="v5">Open in 3D <span class="arr">↑</span></button></figure>
   </div>
-  <p class="fine">Images are from our 3D model. v4 and v5 are future concepts that this raise does not fund.</p>
+  <p class="fine">Images are from our 3D model. v4 and v5 are future concepts.</p>
 </div></section>
 
 <section class="band night projects gut" id="projects"><div class="wrap">
@@ -527,46 +479,6 @@ footer.site .base{margin-top:56px;padding-top:20px;border-top:1px solid var(--ni
       <p class="soon">This is our design model, and details may change during the build. Photos and videos will follow as the work goes on.</p>
     </div>
   </article>
-</div></section>
-
-<section class="band raise gut" id="raise"><div class="wrap">
-  <div class="head">
-    <div class="intro"><span class="eyebrow">The raise · family &amp; friends round</span><h2>We are raising in two steps</h2></div>
-    <p class="side">First we prove one complete v3 module works on solar alone. Only then do we raise for the three pilot modules. Each step has its own budget and its own milestone.</p>
-  </div>
-  <div class="stages">
-    <article class="stagecard first">
-      <div class="lab"><span>Stage 1</span><span class="st">● Raising now</span></div>
-      <h3>Build the v3 working prototype</h3>
-      <p>One complete standalone module, built, wired and grown on, then tested on solar alone for a full week and through a growing cycle.</p>
-      <div class="amount"><span class="k">Amount</span><span class="v" id="amt1">GH₵ 60,000</span><span class="k" style="text-transform:none;letter-spacing:0;font-family:var(--body);font-size:14px">Build Dec 2026 – Jan 2027 · off-grid test and grow trial Feb 2027</span></div>
-      <ul class="funds" aria-label="Use of funds, Stage 1">
-        <li><span>v3 parts, sensors, dashboard, rework</span><b>28,350</b><i style="width:47.2%"></i></li>
-        <li><span>Team part-time pay, 3 months</span><b>10,500</b><i style="width:17.5%"></i></li>
-        <li><span>Hired technicians and design</span><b>6,900</b><i style="width:11.5%"></i></li>
-        <li><span>Tools, transport, testing, grow trial</span><b>3,450</b><i style="width:5.8%"></i></li>
-        <li><span>Legal, accounting, v3 report</span><b>2,500</b><i style="width:4.2%"></i></li>
-        <li><span>Contingency</span><b>8,300</b><i style="width:13.8%"></i></li>
-      </ul>
-    </article>
-    <article class="stagecard second">
-      <div class="lab"><span>Stage 2</span><span>After v3 works</span></div>
-      <h3>Three MVPs and a partner pilot</h3>
-      <p>Three modules built from the proven design, one each with Holland Greentech, Green Space and Starters Technology, run for six months with our team supervising.</p>
-      <div class="amount"><span class="k">Amount</span><span class="v" id="amt2">≈ GH₵ 129,500</span><span class="k" style="text-transform:none;letter-spacing:0;font-family:var(--body);font-size:14px">Estimate · build Apr–May 2027 · pilot Jun–Nov 2027</span></div>
-      <ul class="covers">
-        <li>Three modules, installed</li>
-        <li>Pilot visits and upkeep</li>
-        <li>Harvest and energy data</li>
-        <li>Pricing for first sales</li>
-      </ul>
-    </article>
-  </div>
-  <div class="terms">
-    <div><b>What investors get</b><span>A SAFE (simple agreement for future equity). It is not a loan: your money turns into GrowTech shares at our next priced share round. The SAFE is signed before any money changes hands.</span></div>
-    <div><b>How we report</b><span>Build photos, test logs and energy readings shared with every investor as each milestone is reached.</span></div>
-    <div><b>The risk</b><span>This is an early-stage venture and it could fail. Please only invest an amount you could afford to lose.</span></div>
-  </div>
 </div></section>
 
 <section class="band gut" id="clients"><div class="wrap">
@@ -597,32 +509,6 @@ footer.site .base{margin-top:56px;padding-top:20px;border-top:1px solid var(--ni
   <p class="diy">Clients can install and maintain the farm themselves, but we advise against it: our team knows the solar and water systems inside out.</p>
 </div></section>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="module" viewBox="0 0 64 56">
-    <path style="fill:#2C4F8F" d="M8 14 L34 4 L58 12 L32 22 Z"/>
-    <path style="stroke:var(--muted);fill:none;stroke-width:1.6" d="M12 18 V46 M32 25 V54 M54 16 V44 M12 46 L32 54 L54 44 M12 18 L32 25 L54 16"/>
-    <path style="fill:var(--leaf)" d="M14 26 L31 32 L31 35 L14 29 Z M14 34 L31 40 L31 43 L14 37 Z M33 32 L52 25 L52 28 L33 35 Z M33 40 L52 33 L52 36 L33 43 Z"/>
-    <rect style="fill:var(--sun)" x="55" y="30" width="7" height="14" rx="1"/>
-  </symbol>
-</svg>
-
-<section class="band gut" id="partners"><div class="wrap pilot">
-  <div class="intro">
-    <span class="eyebrow">Stage 2 · The pilot</span>
-    <h2>Three pilot farms, three partners</h2>
-    <p class="lede">Once v3 is proven, each partner hosts one solar module and grows on it while our team supervises. Their harvests and our energy readings decide what we build and sell next.</p>
-    <div class="when"><span>1 module each</span><span>6 months</span><span>Jun–Nov 2027</span></div>
-  </div>
-  <div>
-    <ul class="board">
-      <li><svg class="glyph" aria-hidden="true"><use href="#module"/></svg><div class="who"><img src="assets/holland-greentech.png" alt="Holland Greentech"><span>Pilot partner</span></div><span class="tag">Module<b>01</b></span></li>
-      <li><svg class="glyph" aria-hidden="true"><use href="#module"/></svg><div class="who"><b>Green Space</b><span>Pilot partner</span></div><span class="tag">Module<b>02</b></span></li>
-      <li><svg class="glyph" aria-hidden="true"><use href="#module"/></svg><div class="who"><b>Starters Technology</b><span>Founding partner of GrowTech</span></div><span class="tag">Module<b>03</b></span></li>
-    </ul>
-    <p class="fine">Pilot agreements are being prepared and are not yet signed.</p>
-  </div>
-</div></section>
-
 <section class="band gut" id="about" style="padding-top:0"><div class="wrap">
   <div class="team">
     <div style="display:flex;flex-direction:column;gap:20px">
@@ -644,8 +530,8 @@ footer.site .base{margin-top:56px;padding-top:20px;border-top:1px solid var(--ni
 <section class="band call gut" id="contact"><div class="wrap grid">
   <div style="display:flex;flex-direction:column;gap:16px">
     <span class="eyebrow">Let's grow together</span>
-    <h2>Talk to us about investing, or about your farm</h2>
-    <p>Call to ask about the raise, arrange a visit to see v2 in operation, or get a quote for a farm.</p>
+    <h2>Talk to us about your farm</h2>
+    <p>Call to arrange a visit to see v2 in operation, or to get a quote for a farm.</p>
   </div>
   <div>
     <div class="phone" id="phone">(+233) 544198026</div>
@@ -658,7 +544,7 @@ footer.site .base{margin-top:56px;padding-top:20px;border-top:1px solid var(--ni
   <div class="cols">
     <div class="brand"><img src="assets/growtech-logo.png" alt="GrowTech"><p>Hydroponic vertical farms that run themselves, one version at a time. Built, installed and maintained in Ghana.</p></div>
     <div><h3>Explore</h3><ul><li><a href="#how">How it works</a></li><li><a href="#ch-scale">Farm sizes</a></li><li><a href="#ch-explore">Try the simulation</a></li><li><a href="#projects">Projects</a></li></ul></div>
-    <div><h3>Investors</h3><ul><li><a href="#journey">Roadmap</a></li><li><a href="#raise">The raise</a></li><li><a href="#partners">Pilot partners</a></li></ul></div>
+    <div><h3>GrowTech</h3><ul><li><a href="#journey">Roadmap</a></li><li><a href="#services">What we do</a></li><li><a href="#about">Our story</a></li></ul></div>
     <div><h3>Visit or call</h3><ul><li>(+233) 544198026</li><li>Mon–Sat, 7 AM – 5 PM</li><li>Accra, Ghana</li><li><a href="https://www.instagram.com/growtechgh" target="_blank" rel="noopener">Instagram</a></li></ul></div>
   </div>
   <div class="base"><span>© 2026 Grow Technologies</span><span>Energy figures on this page are simulated planning figures.</span></div>
@@ -705,7 +591,7 @@ buildPartlist('v3');
 
 /* versions: v2 to v5 */
 let pickedVer = 'v2';
-const VERNOTE = {v2:'Built · no solar, no sensors', v3:'Building now · this raise', v4:'Future concept · not funded by this raise', v5:'Future concept · not funded by this raise'};
+const VERNOTE = {v2:'Built · no solar, no sensors', v3:'Building now', v4:'Future concept', v5:'Future concept'};
 function onVersion(ver){
   stage.classList.toggle('v2', ver==='v2');
   const showBadge = ver !== 'v3' || (active && active.id === 'ch-versions');
