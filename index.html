@@ -205,6 +205,24 @@ section.band h2{font-size:clamp(2.2rem,4.4vw,3.6rem)}
 .gallery .st.now{background:var(--sun);border-color:var(--sun);color:#1A1405}
 .gallery .st.built{color:var(--leaf);border-color:var(--leaf)}
 .gallery .btn{align-self:flex-start;margin-left:4px;padding:9px 14px;font-size:14px}
+/* projects (portfolio) */
+.projects .head p.side{color:var(--night-muted)}
+.project{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border:1px solid var(--night-line);border-radius:16px;overflow:hidden;background:var(--night-2)}
+.pstage{position:relative;min-height:560px;background:#b9c9ae}
+.pstage img,.pstage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
+.pstage .start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.pstage .start[hidden]{display:none}
+.pstage .tagline{position:absolute;left:12px;bottom:12px;font:400 12px var(--mono);background:rgba(8,20,15,.78);color:var(--night-ink);padding:6px 11px;border-radius:6px;pointer-events:none}
+.pinfo{padding:32px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.pinfo .st{align-self:flex-start;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--night-sun);color:#1A1405;border-radius:4px;padding:4px 9px}
+.pinfo h3{font-size:clamp(1.7rem,2.6vw,2.3rem)}
+.pinfo p{color:var(--night-muted)}
+.pinfo .zones{display:flex;flex-wrap:wrap;gap:8px}
+.pinfo .zones button{font:500 14px var(--body);border:1px solid var(--night-line);background:var(--night);color:var(--night-ink);border-radius:8px;padding:9px 13px;cursor:pointer}
+.pinfo .zones button[aria-pressed="true"]{border-color:var(--night-sun);color:var(--night-sun)}
+.pinfo .zcopy{min-height:6.4em;color:var(--night-ink);border-top:1px solid var(--night-line);padding-top:16px}
+.pinfo .soon{font-size:14px;margin-top:auto}
+@media (max-width:900px){.project{grid-template-columns:minmax(0,1fr)}.pstage{min-height:0;height:52vh}.pinfo{padding:24px 18px}}
 /* the raise */
 .raise{background:var(--surface);border-block:1px solid var(--line)}
 .stages{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:stretch}
@@ -338,6 +356,7 @@ footer.site .base{margin-top:56px;padding-top:20px;border-top:1px solid var(--ni
   <nav class="main" aria-label="Main">
     <a class="nl" href="#how">How it works</a>
     <a class="nl" href="#journey">Roadmap</a>
+    <a class="nl" href="#projects">Projects</a>
     <a class="nl" href="#raise">The raise</a>
     <a class="nl" href="#partners">Pilot</a>
     <a class="btn solid" href="#contact">Talk to us</a>
@@ -484,6 +503,32 @@ footer.site .base{margin-top:56px;padding-top:20px;border-top:1px solid var(--ni
   <p class="fine">Images are from our 3D model. v4 and v5 are future concepts that this raise does not fund.</p>
 </div></section>
 
+<section class="band night projects gut" id="projects"><div class="wrap">
+  <div class="head">
+    <div class="intro"><span class="eyebrow">Our projects</span><h2>What we are building for clients</h2></div>
+    <p class="side">We also design and build full greenhouses. Explore this one in 3D before it is built.</p>
+  </div>
+  <!-- One <article class="project"> per project. Real photos and videos go here when they are ready. -->
+  <article class="project" id="project-kopia">
+    <div class="pstage" id="kStage">
+      <img src="kopia/img/model.jpg" alt="3D model of the KOPIA greenhouse: a clear curved roof over rows of tomatoes, lettuce, strawberries and fish tanks, with a nursery house beside it" loading="lazy">
+      <button class="btn sun start" id="kStart" hidden>Start the 3D model</button>
+      <span class="tagline" id="kTag">3D design model</span>
+    </div>
+    <div class="pinfo">
+      <span class="st">Starting December 2026</span>
+      <h3>KOPIA Ghana Center smart greenhouse</h3>
+      <p>We are turning an existing greenhouse and nursery in Accra into an automated growing and teaching centre. One dashboard looks after the water, nutrients and climate.</p>
+      <div class="zones" role="group" aria-label="Look at one area" id="kZones">
+        <button data-zone="" aria-pressed="true">Whole site</button><button data-zone="TOM" aria-pressed="false">Tomatoes</button><button data-zone="LET" aria-pressed="false">Lettuce</button><button data-zone="STB" aria-pressed="false">Strawberries</button><button data-zone="AQU" aria-pressed="false">Fish and plants</button><button data-zone="NUR" aria-pressed="false">Nursery</button><button data-zone="SVC" aria-pressed="false">Water tanks</button>
+      </div>
+      <p class="zcopy" id="kCopy" aria-live="polite"></p>
+      <label class="chk"><input type="checkbox" id="kRoof" checked> Show the roof</label>
+      <p class="soon">This is our design model, and details may change during the build. Photos and videos will follow as the work goes on.</p>
+    </div>
+  </article>
+</div></section>
+
 <section class="band raise gut" id="raise"><div class="wrap">
   <div class="head">
     <div class="intro"><span class="eyebrow">The raise · family &amp; friends round</span><h2>We are raising in two steps</h2></div>
@@ -612,7 +657,7 @@ footer.site .base{margin-top:56px;padding-top:20px;border-top:1px solid var(--ni
 <footer class="site gut"><div class="wrap">
   <div class="cols">
     <div class="brand"><img src="assets/growtech-logo.png" alt="GrowTech"><p>Hydroponic vertical farms that run themselves, one version at a time. Built, installed and maintained in Ghana.</p></div>
-    <div><h3>Explore</h3><ul><li><a href="#how">How it works</a></li><li><a href="#ch-scale">Farm sizes</a></li><li><a href="#ch-explore">Try the simulation</a></li></ul></div>
+    <div><h3>Explore</h3><ul><li><a href="#how">How it works</a></li><li><a href="#ch-scale">Farm sizes</a></li><li><a href="#ch-explore">Try the simulation</a></li><li><a href="#projects">Projects</a></li></ul></div>
     <div><h3>Investors</h3><ul><li><a href="#journey">Roadmap</a></li><li><a href="#raise">The raise</a></li><li><a href="#partners">Pilot partners</a></li></ul></div>
     <div><h3>Visit or call</h3><ul><li>(+233) 544198026</li><li>Mon–Sat, 7 AM – 5 PM</li><li>Accra, Ghana</li><li><a href="https://www.instagram.com/growtechgh" target="_blank" rel="noopener">Instagram</a></li></ul></div>
   </div>
@@ -720,6 +765,33 @@ $('hour').addEventListener('input', e=>{ S.T = Math.floor(S.T/24)*24 + (+e.targe
 $('lblToggle').addEventListener('change', e=>{ farm.showLabels = e.target.checked; });
 $('runCloudy').addEventListener('click', ()=>{ sim.scenario('cloudy'); press('wxSeg','wx',S.wx); press('speedSeg','speed',S.speed); $('play').textContent='Pause'; });
 $('runLow').addEventListener('click', ()=>{ sim.scenario('low'); S.speed=60; press('wxSeg','wx',S.wx); $('play').textContent='Pause'; });
+/* projects: the KOPIA model runs in its own frame; loads when it comes near (on a tap on phones) and pauses out of sight */
+(function(){
+  const COPY = {
+    '':'A 24.1 × 11.3 m main greenhouse with a nursery house beside it. The motorised roll-up cover opens when it is hot and closes for rain, wind and at night.',
+    TOM:'258 tomato plants in buckets, fed by drip lines.',
+    LET:'540 lettuces on upright A-shaped frames, with nutrient water flowing past the roots.',
+    STB:'120 strawberry plants under a shade net, with chilled water keeping their roots cool.',
+    AQU:'Tilapia tanks feed about 270 plants on floating rafts, and the plants help clean the water for the fish.',
+    NUR:'Seedlings start here before they move to the main greenhouse.',
+    SVC:'The tanks and pumps that store the water and nutrients and send them to the plants.'
+  };
+  const stage = $('kStage'), btns = [...document.querySelectorAll('#kZones button')], touch = matchMedia('(pointer: coarse)').matches;
+  let frame = null, ready = false, zone = '', seen = false;
+  const send = m => { if (ready) frame.contentWindow.postMessage(Object.assign({to:'kopia-model'}, m), location.origin); };
+  function load(){
+    if (frame) return; $('kStart').hidden = true; $('kTag').textContent = 'Loading 3D model…';
+    frame = document.createElement('iframe'); frame.title = '3D model of the KOPIA greenhouse'; frame.src = 'kopia/3d-model.html#embed&nolabels'; frame.style.opacity = 0;
+    frame.addEventListener('load', ()=>{ ready = true; frame.style.opacity = 1; $('kTag').textContent = 'Live 3D · drag to turn'; if (zone) send({zone}); send({roof:$('kRoof').checked, play:seen}); });
+    stage.insertBefore(frame, $('kTag'));
+  }
+  function pick(z){ zone = z; $('kCopy').textContent = COPY[z]; btns.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.zone===z))); }
+  btns.forEach(b=>b.addEventListener('click', ()=>{ pick(b.dataset.zone); load(); send({zone}); }));
+  $('kRoof').addEventListener('change', e=>{ load(); send({roof:e.target.checked}); });
+  $('kStart').addEventListener('click', load); $('kStart').hidden = !touch;
+  pick('');
+  new IntersectionObserver(es=>{ seen = es[es.length-1].isIntersecting; if (seen && !touch) load(); send({play:seen}); }, {rootMargin:'200px 0px'}).observe(stage);
+})();
 $('copyPhone').addEventListener('click', ()=>{
   const t = $('phone').textContent, done = ()=>{ $('copied').hidden=false; setTimeout(()=>$('copied').hidden=true, 1800); };
   try { navigator.clipboard.writeText(t).then(done, ()=>selectPhone()); } catch(e){ selectPhone(); }

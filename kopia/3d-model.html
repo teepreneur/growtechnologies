@@ -1471,21 +1471,37 @@ if(hp.has('tech')){ realLook=false; lkb.setAttribute('aria-pressed','false'); }
 applyLook();
 if(hp.has('noroof')) rb.click();
 if(hp.has('nolabels')) lbtn.click();
-if(hp.has('bare')){ document.querySelector('header').style.display='none'; document.querySelector('aside').style.display='none'; const h=document.querySelector('.hint'); if(h) h.style.display='none'; resize(); }
+if(hp.has('bare')||hp.has('embed')){ document.querySelector('header').style.display='none'; document.querySelector('aside').style.display='none'; const h=document.querySelector('.hint'); if(h) h.style.display='none'; resize(); }
 if(hp.has('xray')) xb.click();
 if(hp.get('cam')){ const c=hp.get('cam').split(',').map(Number); if(c.length===6){ camera.position.set(c[0],c[1],c[2]); controls.target.set(c[3],c[4],c[5]); controls.update(); } }
 if(hp.get('zone')){ flyZone(hp.get('zone')); if(anim) anim.t=1; }
 if(hp.get('sel')){ const it=items.find(i=>i.tag===hp.get('sel')); if(it){ select(it,true); if(anim) anim.t=1; } }
 
+/* ---------- #embed: the model inside another GrowTech page (website portfolio). No scroll-wheel zoom, slow turn, driven by messages from the same site ---------- */
+let running=true, raf=0;
+if(hp.has('embed')){
+  document.documentElement.style.cssText='height:100%'; document.body.style.cssText='margin:0;height:100%;overflow:hidden';
+  document.querySelector('main').style.cssText='display:block;height:100%'; stage.style.cssText='height:100%;width:100%;min-height:0'; resize();
+  controls.enableZoom=false; controls.enablePan=false;
+  controls.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches; controls.autoRotateSpeed=0.45;
+  controls.addEventListener('start',()=>{ controls.autoRotate=false; });
+  addEventListener('message',e=>{
+    if(e.origin!==location.origin || !e.data || e.data.to!=='kopia-model') return; const d=e.data;
+    if('zone' in d){ if(d.zone && ZONE[d.zone]) flyZone(d.zone); else resetView(); }
+    if('roof' in d && d.roof!==roofOn) rb.click();
+    if('play' in d && d.play!==running){ running=d.play; cancelAnimationFrame(raf); if(running){ last=performance.now(); raf=requestAnimationFrame(frame); } }
+  });
+}
 let last=performance.now();
 function frame(t){
+  if(!running) return;
   const dt=Math.max(0,Math.min(0.05,(t-last)/1000)); last=t;
   if(anim){ anim.t=Math.min(1,anim.t+dt*1.6); const e=anim.t<1?1-Math.pow(1-anim.t,3):1;
     camera.position.lerpVectors(anim.p0,anim.p1,e); controls.target.lerpVectors(anim.t0,anim.t1,e); if(anim.t>=1) anim=null; }
   controls.update(); renderer.render(scene,camera);
-  requestAnimationFrame(frame);
+  raf=requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+raf=requestAnimationFrame(frame);
 })();
 </script>
 </body>
